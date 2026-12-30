@@ -33,7 +33,7 @@ sources:
       - "Adeen Sali"
       - "Nahid Walji"
     id: "arXiv:2612.36483v1"
-    type: "article"
+    type: "paper"
     location: "Theorem 1.1 and Ramanujan-improved degree-4 density lower bounds"
     relationship: "formalizes"
     note: >-
