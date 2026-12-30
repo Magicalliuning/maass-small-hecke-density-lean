@@ -1,27 +1,76 @@
 /-
-Copyright 2026 Liuning Peng. Apache-2.0, see LICENSE.
+Copyright 2026 Liuning Peng. Apache-2.0, see LICENSE and NOTICE.
 -/
-import Mathlib.Data.Nat.Prime.Basic
-import Mathlib.Data.Finset.Basic
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Topology.Instances.Real.Lemmas
-import Mathlib.Topology.Order.LiminfLimsup
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import Functoriality.SmallRank.Statements.MaassForms.Classical
+module
+
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Analysis.Calculus.ContDiff.Defs
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Analysis.Complex.UpperHalfPlane.MoebiusAction
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import Mathlib.Data.Finset.Basic
+public import Mathlib.Data.Nat.Prime.Basic
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+public import Mathlib.NumberTheory.DirichletCharacter.Basic
+public import Mathlib.NumberTheory.ModularForms.Basic
+public import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import Mathlib.Topology.Order.LiminfLimsup
 
 /-!
 # Challenge Statements: Density of Small Hecke Eigenvalues of Maass Cusp Forms
 # (`arXiv:2612.36483v1`) & Classical Congruence-Subgroup Selberg Spectral Gap
 
-Imports only native Mathlib and the 1-file pure-Mathlib statement interface
-`Functoriality.SmallRank.Statements.MaassForms.Classical` from `constantterm/gln`
-(`commit 9924a353b78b2920c20fdf585ae0e302d6206451`).
+100% standalone pure-Mathlib (`v4.35.0`) challenge file. The definitions in
+`namespace MaassForm` reproduce `constantterm/gln@9924a353b`
+(`Functoriality/SmallRank/Statements/MaassForms/Classical.lean`) verbatim.
 -/
 
-noncomputable section
-namespace MaassDensity
+@[expose] public section
+
 open Filter Topology UpperHalfPlane CongruenceSubgroup
-open scoped MatrixGroups
+open scoped MatrixGroups ContDiff
+
+noncomputable section
+
+namespace MaassForm
+
+def dd (u : ℂ) (f : ℍ → ℂ) (z : ℍ) : ℂ :=
+  deriv (fun t : ℝ => f (ofComplex (z + t * u))) 0
+
+def hyperbolicLaplacian (f : ℍ → ℂ) (z : ℍ) : ℂ :=
+  -(z.im : ℂ) ^ 2 * (dd 1 (dd 1 f) z + dd Complex.I (dd Complex.I f) z)
+
+structure IsMaass (Γ : Subgroup SL(2, ℤ)) (lam : ℂ) (f : ℍ → ℂ) : Prop where
+  smooth : ContDiffOn ℝ ∞ (f ∘ ofComplex) {z | 0 < z.im}
+  inv : ∀ γ ∈ Γ, ∀ z, f (γ • z) = f z
+  eig : ∀ z, hyperbolicLaplacian f z = lam * f z
+  bdd : ∃ C, ∀ z, ‖f z‖ ≤ C
+  cusp : ∀ (g : SL(2, ℤ)) (h : ℕ), 0 < h → g * ModularGroup.T ^ h * g⁻¹ ∈ Γ →
+    ∀ z, ∫ x in (0 : ℝ)..h, f (g • (x +ᵥ z)) = 0
+  ne : f ≠ 0
+
+def aff (a : ℝ) (ha : 0 < a) (b : ℝ) (z : ℍ) : ℍ :=
+  ⟨a * z + b, by simpa using mul_pos ha z.im_pos⟩
+
+def hecke {N : ℕ} (χ : DirichletCharacter ℂ N) (p : ℕ) (hp : 0 < p) (f : ℍ → ℂ) (z : ℍ) : ℂ :=
+  (Real.sqrt p : ℂ)⁻¹ * (χ p * f (aff p (by positivity) 0 z) +
+    ∑ b : Fin p, f (aff (p : ℝ)⁻¹ (by positivity) ((b : ℕ) / p) z))
+
+structure IsMaassCuspFormGamma0 (N : ℕ) (χ : DirichletCharacter ℂ N) (lam : ℂ) (f : ℍ → ℂ) : Prop
+    extends IsMaass (Gamma1 N) lam f where
+  neb : ∀ γ ∈ Gamma0 N, ∀ z, f (γ • z) = χ (γ 1 1 : ℤ) * f z
+
+def Selberg : Prop := ∀ (Γ : Subgroup SL(2, ℤ)) (lam : ℂ) (f : ℍ → ℂ),
+  IsCongruenceSubgroup Γ → IsMaass Γ lam f → ∃ x : ℝ, 1 / 4 ≤ x ∧ lam = x
+
+def Ramanujan : Prop := ∀ (N : ℕ) (χ : DirichletCharacter ℂ N) (lam : ℂ) (f : ℍ → ℂ) (p : ℕ)
+  (hp : p.Prime) (a : ℂ), N ≠ 0 → ¬ p ∣ N → IsMaassCuspFormGamma0 N χ lam f →
+  (∀ z, hecke χ p hp.pos f z = a * f z) → ‖a‖ ≤ 2
+
+end MaassForm
+
+namespace MaassDensity
 
 def primesUpTo (x : ℕ) : Finset ℕ :=
   (Finset.range (x + 1)).filter Nat.Prime
@@ -135,3 +184,4 @@ theorem selberg_maass_cusp_form_gamma0_ge_quarter (hSel : MaassForm.Selberg)
     ∃ x : ℝ, 1 / 4 ≤ x ∧ lam = x := sorry
 
 end MaassDensity
+end

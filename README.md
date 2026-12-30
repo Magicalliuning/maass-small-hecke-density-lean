@@ -1,6 +1,6 @@
 # Density of Small Hecke Eigenvalues of Maass Cusp Forms (`arXiv:2612.36483v1`) — Lean 4
 
-Machine-checked Lean 4 (`v4.34.1`) formalization of the polynomial minorant/majorant moment method for small prime-indexed Hecke eigenvalues $|\lambda_f(p)| < r$ of weight-zero Hecke–Maass cusp forms for $\mathrm{SL}_2(\mathbb{Z})$ (Kumari–Sali–Walji, `arXiv:2612.36483v1`), together with sharp Ramanujan-improved degree-4 lower bounds and the classical congruence-subgroup Selberg spectral gap $\lambda_1 \ge 1/4$, bridged directly to [`constantterm/gln`](https://github.com/constantterm/gln) (commit `9924a353b78b2920c20fdf585ae0e302d6206451`, MIT-verified 5/8 including Lean paranoid kernel).
+Machine-checked Lean 4 (`v4.35.0`, pure Mathlib, Palomar-ready `module` build) formalization of the polynomial minorant/majorant moment method for small prime-indexed Hecke eigenvalues $|\lambda_f(p)| < r$ of weight-zero Hecke–Maass cusp forms for $\mathrm{SL}_2(\mathbb{Z})$ (Kumari–Sali–Walji, `arXiv:2612.36483v1`), together with sharp Ramanujan-improved degree-4 lower bounds and the classical congruence-subgroup Selberg spectral gap $\lambda_1 \ge 1/4$, using verbatim `MaassForm` definitions from [`constantterm/gln`](https://github.com/constantterm/gln) (commit `9924a353b78b2920c20fdf585ae0e302d6206451`, MIT-verified 5/8 including Lean paranoid kernel).
 
 ## Main Formalized Theorems
 
@@ -16,21 +16,18 @@ Machine-checked Lean 4 (`v4.34.1`) formalization of the polynomial minorant/majo
    - `ramanujan_density_lb_regimeB` & `ramanujan_density_lb_at_sqrt_three`: sharp Markov–Krein degree-4 lower bound for $2 < r^2 < 4$, yielding $\ge 5/6 \approx 83.33\%$ at $r = \sqrt{3}$ (improving Ramakrishnan's $2/3$ by $+1/6$).
    - `uncond_small_eigenvalue_ub` & `uncond_zero_eigenvalue_ub`: unconditional upper bounds $\limsup d(|\lambda(p)| \le r) \le 3 / ((1 - r^2)^2 (3 - r^2)^2)$ ($0 \le r < 1$) and $\limsup d(\lambda(p) = 0) \le 1/3$.
 
-2. **Classical Maass Cusp Form & Selberg Bridge (`MaassDensity/ClassicalBridge.lean`)** — imports only Mathlib + the 1-file pure-Mathlib statement module `Functoriality.SmallRank.Statements.MaassForms.Classical` from `constantterm/gln`:
+2. **Classical Maass Cusp Form & Selberg Bridge (`MaassDensity/ClassicalStatements.lean` & `MaassDensity/ClassicalBridge.lean`)** — 100% pure Mathlib `v4.35.0` reproducing the verbatim `MaassForm` interface from `constantterm/gln@9924a353b` (`Functoriality/SmallRank/Statements/MaassForms/Classical.lean`, see [`NOTICE`](NOTICE)):
    - `ramanujan_bound_sl2z`, `sl2z_maass_small_hecke_density_regimeA`, `sl2z_maass_small_hecke_density_three_fifths`, `sl2z_maass_small_hecke_density_regimeB`, `sl2z_maass_small_hecke_density_sqrt_three`.
    - `selberg_eigenvalue_ge_quarter`, `selberg_gamma0_ge_quarter`, `selberg_gamma1_ge_quarter`, `selberg_maass_cusp_form_gamma0_ge_quarter`.
 
-3. **Unconditional Closure via `constantterm/gln` (`MaassDensity/Closed.lean`)**:
-   - Discharges `MaassForm.Selberg` and `MaassForm.Ramanujan` unconditionally via `AutomorphicTensorProduct.selberg_and_ramanujan_maass` from `Functoriality.SmallRank.Assembly.TensorProduct.Main`.
+3. **Optional Upstream Closure (`interop/Closed.lean`)**:
+   - Discharges `MaassForm.Selberg` and `MaassForm.Ramanujan` unconditionally via `AutomorphicTensorProduct.selberg_and_ramanujan_maass` from `constantterm/gln@9924a353b` (`Functoriality.SmallRank.Assembly.TensorProduct.Main`).
 
 ## Verification Scope (Honest Distinction)
 
-- **Locally kernel-checked by Lean `4.34.1`** (`0 sorry`, `0 admit`, `0 native_decide`, standard axioms `[propext, Classical.choice, Quot.sound]` only):
-  - `Functoriality/SmallRank/Statements/MaassForms/Classical.lean` (pinned from `constantterm/gln` `9924a353b`)
-  - `MaassDensity/MomentMethod.lean` (all 14 theorems)
-  - `MaassDensity/ClassicalBridge.lean` (all 9 theorems)
-  - `Challenge.lean` and `Solution.lean` (all 18 Palomar comparator targets)
-- **Upstream closure (`MaassDensity/Closed.lean`)**: imports `Functoriality.SmallRank.Assembly.TensorProduct.Main` from `constantterm/gln` (`9924a353b`, 4,280 transitive files, independently audited by MIT at `~drew/gln/` with 5/8 checks passing including Lean's paranoid kernel; not rebuilt from scratch locally).
+- **Locally kernel-checked by Lean `4.35.0` (100% pure Mathlib, zero external repo dependency)**:
+  - `MaassDensity/ClassicalStatements.lean`, `MaassDensity/MomentMethod.lean` (14 theorems), `MaassDensity/ClassicalBridge.lean` (9 theorems), `MaassDensity.lean`, `Challenge.lean`, `Solution.lean`, and `scripts/CheckAxioms.lean` (all 18 Palomar comparator targets: `0 sorry`, `0 admit`, `0 native_decide`, standard axioms `[propext, Classical.choice, Quot.sound]` only).
+- **Upstream closure (`interop/Closed.lean`)**: references `AutomorphicTensorProduct.selberg_and_ramanujan_maass` from `constantterm/gln@9924a353b` (independently audited by MIT at `~drew/gln/`, 5/8 checks passing including Lean's paranoid kernel; not rebuilt from scratch locally).
 - **Analytic moment input**: the classical even moment asymptotics $M_2 = 1, M_4 = 2, M_6 = 5, M_8 = 14$ (Rankin–Selberg + Kim–Shahidi / Kim $\operatorname{Sym}^m$, $m \le 4$) are stated explicitly via `HasEvenMoments4`.
 
 ## License

@@ -1,29 +1,30 @@
-name = "maass-small-hecke-density-lean"
-version = "0.1.0"
-defaultTargets = ["MaassDensity", "Solution"]
+name = "maass_small_hecke_density_lean"
+version = "0.2.0"
+defaultTargets = ["MaassDensity", "Challenge", "Solution"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+pp.unicode.fun = true
 
 [[require]]
-name = "gln"
-git = "https://github.com/constantterm/gln"
-rev = "9924a353b78b2920c20fdf585ae0e302d6206451"
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
 
 [[lean_lib]]
 name = "MaassDensity"
-leanOptions = [
-  {name = "autoImplicit", value = false},
-  {name = "relaxedAutoImplicit", value = false}
+roots = [
+  "MaassDensity",
+  "MaassDensity.ClassicalStatements",
+  "MaassDensity.MomentMethod",
+  "MaassDensity.ClassicalBridge"
 ]
 
 [[lean_lib]]
 name = "Challenge"
-leanOptions = [
-  {name = "autoImplicit", value = false},
-  {name = "relaxedAutoImplicit", value = false}
-]
+roots = ["Challenge"]
 
 [[lean_lib]]
 name = "Solution"
-leanOptions = [
-  {name = "autoImplicit", value = false},
-  {name = "relaxedAutoImplicit", value = false}
-]
+roots = ["Solution"]

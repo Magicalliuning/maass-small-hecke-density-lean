@@ -21,9 +21,10 @@
     "MaassDensity.selberg_gamma1_ge_quarter",
     "MaassDensity.selberg_maass_cusp_form_gamma0_ge_quarter"
   ],
+  "definition_names": [],
   "permitted_axioms": [
     "propext",
-    "Classical.choice",
-    "Quot.sound"
+    "Quot.sound",
+    "Classical.choice"
   ]
 }

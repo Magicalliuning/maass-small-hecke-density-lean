@@ -1,22 +1,25 @@
 /-
 Copyright 2026 Liuning Peng. Apache-2.0, see LICENSE.
 -/
-import MaassDensity.MomentMethod
-import Functoriality.SmallRank.Statements.MaassForms.Classical
+module
+
+public import MaassDensity.MomentMethod
+public import MaassDensity.ClassicalStatements
 
 /-!
-# Classical Maass Cusp Form Bridge (`constantterm/gln` Interface)
+# Classical Maass Cusp Form Bridge (`constantterm/gln` Verbatim Interface)
 
 Connects the pure-Mathlib moment-method density bounds in `MaassDensity.MomentMethod`
-to the verbatim `constantterm/gln` definitions in
-`Functoriality.SmallRank.Statements.MaassForms.Classical` (`MaassForm.IsMaass`,
+to the verbatim `constantterm/gln` definitions (`MaassForm.IsMaass`,
 `MaassForm.IsMaassCuspFormGamma0`, `MaassForm.hecke`, `MaassForm.Ramanujan`,
-and `MaassForm.Selberg`).
+and `MaassForm.Selberg`) in `MaassDensity.ClassicalStatements`.
 
-Every theorem here takes `MaassForm.Ramanujan` or `MaassForm.Selberg` as an explicit
-upstream premise (discharged unconditionally in `MaassDensity.Closed` via
-`AutomorphicTensorProduct.selberg_and_ramanujan_maass` from `constantterm/gln`).
+Every theorem takes `MaassForm.Ramanujan` or `MaassForm.Selberg` as an explicit
+upstream premise (discharged unconditionally in `interop/Closed.lean` via
+`AutomorphicTensorProduct.selberg_and_ramanujan_maass` from `constantterm/gln@9924a353b`).
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace MaassDensity
@@ -96,7 +99,7 @@ theorem selberg_gamma0_ge_quarter (hSel : MaassForm.Selberg)
     (N : ℕ) (hN : N ≠ 0) (lam : ℂ) (f : ℍ → ℂ)
     (hf : MaassForm.IsMaass (Gamma0 N) lam f) :
     ∃ x : ℝ, 1 / 4 ≤ x ∧ lam = x := by
-  haveI : NeZero N := ⟨hN⟩
+  have : NeZero N := ⟨hN⟩
   exact hSel (Gamma0 N) lam f (Gamma0_is_congruence N) hf
 
 /-- Selberg's `λ₁ ≥ 1 / 4` specialized to `Γ₁(N)` (`N ≥ 1`). -/
@@ -104,7 +107,7 @@ theorem selberg_gamma1_ge_quarter (hSel : MaassForm.Selberg)
     (N : ℕ) (hN : N ≠ 0) (lam : ℂ) (f : ℍ → ℂ)
     (hf : MaassForm.IsMaass (Gamma1 N) lam f) :
     ∃ x : ℝ, 1 / 4 ≤ x ∧ lam = x := by
-  haveI : NeZero N := ⟨hN⟩
+  have : NeZero N := ⟨hN⟩
   exact hSel (Gamma1 N) lam f (Gamma1_is_congruence N) hf
 
 /-- Selberg's `λ₁ ≥ 1 / 4` specialized to any classical `Γ₀(N)` Maass cusp form with nebentypus `χ`. -/
@@ -112,16 +115,8 @@ theorem selberg_maass_cusp_form_gamma0_ge_quarter (hSel : MaassForm.Selberg)
     (N : ℕ) (hN : N ≠ 0) (χ : DirichletCharacter ℂ N) (lam : ℂ) (f : ℍ → ℂ)
     (hf : MaassForm.IsMaassCuspFormGamma0 N χ lam f) :
     ∃ x : ℝ, 1 / 4 ≤ x ∧ lam = x := by
-  haveI : NeZero N := ⟨hN⟩
+  have : NeZero N := ⟨hN⟩
   exact hSel (Gamma1 N) lam f (Gamma1_is_congruence N) hf.toIsMaass
 
 end MaassDensity
-#print axioms MaassDensity.ramanujan_bound_sl2z
-#print axioms MaassDensity.sl2z_maass_small_hecke_density_regimeA
-#print axioms MaassDensity.sl2z_maass_small_hecke_density_three_fifths
-#print axioms MaassDensity.sl2z_maass_small_hecke_density_regimeB
-#print axioms MaassDensity.sl2z_maass_small_hecke_density_sqrt_three
-#print axioms MaassDensity.selberg_eigenvalue_ge_quarter
-#print axioms MaassDensity.selberg_gamma0_ge_quarter
-#print axioms MaassDensity.selberg_gamma1_ge_quarter
-#print axioms MaassDensity.selberg_maass_cusp_form_gamma0_ge_quarter
+end

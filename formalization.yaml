@@ -2,7 +2,7 @@
 version: "v0.4"
 
 project:
-  name: "maass-small-hecke-density-lean"
+  name: "maass_small_hecke_density_lean"
   description: >-
     Lean 4 formalization of polynomial minorant/majorant moment bounds for the natural
     density of small prime-indexed Hecke eigenvalues |λ_f(p)| < r of weight-zero
@@ -118,9 +118,9 @@ automation:
       models:
         - "gemini-4-neon-xhigh"
       framework: "Antigravity"
-      tool_setup: "Lean 4.34.1 + Mathlib v4.34.1 + constantterm/gln"
+      tool_setup: "Lean 4.35.0 + Mathlib v4.35.0 (56a00585) + verbatim constantterm/gln MaassForm interface"
       notes: "End-to-end formalization, proof verification, and axiom audit."
-  notes: "All MomentMethod and ClassicalBridge theorems are locally kernel-checked on Lean 4.34.1 with zero sorry and standard axioms only."
+  notes: "All MomentMethod, ClassicalStatements, ClassicalBridge, Challenge, and Solution modules are locally kernel-checked on Lean 4.35.0 with zero sorry and standard axioms only."
 
 fidelity:
   divergences: >-

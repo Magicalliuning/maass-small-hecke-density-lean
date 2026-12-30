@@ -1,7 +1,7 @@
 {
   "schema_note": "Palomar Registry intake payload & metadata bundle for Magicalliuning/maass-small-hecke-density-lean",
   "repository": "Magicalliuning/maass-small-hecke-density-lean",
-  "lean_toolchain": "leanprover/lean4:v4.34.1",
+  "lean_toolchain": "leanprover/lean4:v4.35.0",
   "comparator_config_path": "comparator.json",
   "formalization_metadata_path": "formalization.yaml",
   "authorization_relationship": "I am a responsible author or maintainer",

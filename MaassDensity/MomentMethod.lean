@@ -1,13 +1,15 @@
 /-
 Copyright 2026 Liuning Peng. Apache-2.0, see LICENSE.
 -/
-import Mathlib.Data.Nat.Prime.Basic
-import Mathlib.Data.Nat.Prime.Infinite
-import Mathlib.Data.Finset.Basic
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Topology.Instances.Real.Lemmas
-import Mathlib.Topology.Order.LiminfLimsup
-import Mathlib.Analysis.SpecialFunctions.Sqrt
+module
+
+public import Mathlib.Data.Nat.Prime.Basic
+public import Mathlib.Data.Nat.Prime.Infinite
+public import Mathlib.Data.Finset.Basic
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import Mathlib.Topology.Order.LiminfLimsup
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
@@ -38,6 +40,8 @@ covering:
 6. Unconditional upper bounds: zero-eigenvalue density `≤ 1 / 3`, and
    `≤ 3 / ((1 - r²)² (3 - r²)²)` for `0 ≤ r < 1`.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace MaassDensity
@@ -229,7 +233,7 @@ theorem uncond_density_lb_deg1 {lam : ℕ → ℝ} (hM : HasEvenMoments4 lam) {r
   split_ifs with hlt
   · have hnn : 0 ≤ lam p ^ 2 / r ^ 2 := div_nonneg (sq_nonneg _) hR.le
     linarith
-  · push_neg at hlt
+  · push Not at hlt
     have hsq : r ^ 2 ≤ lam p ^ 2 := by
       have h1 : r ^ 2 ≤ |lam p| ^ 2 := sq_le_sq' (by linarith) hlt
       simpa [sq_abs] using h1
@@ -295,7 +299,7 @@ theorem uncond_density_lb_deg3 {lam : ℕ → ℝ} (hM : HasEvenMoments4 lam)
     have h4 : 0 ≤ (t - a) ^ 2 := sq_nonneg _
     calc (R - t) * (t - a) ^ 2 ≤ R * a ^ 2 := mul_le_mul h2 h3 h4 hR0.le
       _ = D := rfl
-  · push_neg at hlt
+  · push Not at hlt
     have hRt : R ≤ t := by
       have h1 : r ^ 2 ≤ |lam p| ^ 2 := sq_le_sq' (by linarith) hlt
       simpa [t, R, sq_abs] using h1
@@ -393,7 +397,7 @@ theorem ramanujan_density_lb_regimeA {lam : ℕ → ℝ} (hM : HasEvenMoments4 l
     calc (R - t) * (4 - t) * (t - a) ^ 2 ≤ (R * 4) * a ^ 2 :=
           mul_le_mul h12 h6 h5 (mul_nonneg hR0.le (by norm_num))
       _ = D := by dsimp only [D]; ring
-  · push_neg at hlt
+  · push Not at hlt
     have hRt : R ≤ t := by
       have h1 : r ^ 2 ≤ |lam p| ^ 2 := sq_le_sq' (by linarith) hlt
       simpa [t, R, sq_abs] using h1
@@ -574,7 +578,7 @@ theorem ramanujan_density_lb_regimeB {lam : ℕ → ℝ} (hM : HasEvenMoments4 l
     have hnn : 0 ≤ t * (t - g) ^ 2 * (c * t + d) :=
       mul_nonneg (mul_nonneg ht0 (sq_nonneg _)) hlin
     linarith
-  · push_neg at hlt
+  · push Not at hlt
     rw [hform2]
     have hRt : R ≤ t := by
       have h1 : r ^ 2 ≤ |lam p| ^ 2 := sq_le_sq' (by linarith) hlt
@@ -642,17 +646,4 @@ theorem uncond_zero_eigenvalue_ub {lam : ℕ → ℝ} (hM : HasEvenMoments4 lam)
   exact h
 
 end MaassDensity
-#print axioms MaassDensity.density_lb_of_minorant
-#print axioms MaassDensity.liminf_density_lb_of_minorant
-#print axioms MaassDensity.density_ub_of_majorant
-#print axioms MaassDensity.limsup_density_ub_of_majorant
-#print axioms MaassDensity.uncond_density_lb_deg1
-#print axioms MaassDensity.uncond_density_lb_deg3
-#print axioms MaassDensity.uncond_density_lb_at_one
-#print axioms MaassDensity.ramanujan_density_lb_regimeA
-#print axioms MaassDensity.ramanujan_strictly_improves_uncond
-#print axioms MaassDensity.ramanujan_density_lb_at_three_fifths
-#print axioms MaassDensity.ramanujan_density_lb_regimeB
-#print axioms MaassDensity.ramanujan_density_lb_at_sqrt_three
-#print axioms MaassDensity.uncond_small_eigenvalue_ub
-#print axioms MaassDensity.uncond_zero_eigenvalue_ub
+end

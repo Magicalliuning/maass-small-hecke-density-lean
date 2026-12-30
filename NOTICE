@@ -1,0 +1,10 @@
+This repository contains original Lean 4 code by Magicalliuning (Apache-2.0) together with:
+
+1. Verbatim classical Maass cusp form definitions (`MaassForm.dd`, `MaassForm.hyperbolicLaplacian`,
+   `MaassForm.IsMaass`, `MaassForm.aff`, `MaassForm.hecke`, `MaassForm.IsMaassCuspFormGamma0`,
+   `MaassForm.Selberg`, `MaassForm.Ramanujan`) reproduced from `constantterm/gln` commit
+   `9924a353b78b2920c20fdf585ae0e302d6206451`
+   (`Functoriality/SmallRank/Statements/MaassForms/Classical.lean`, Apache-2.0; independently
+   audited at https://math.mit.edu/~drew/gln/).
+2. Formalization of polynomial minorant/majorant moment bounds following M. Kumari, A. Sali, and
+   N. Walji, "On the Density of Small Hecke Eigenvalues of Maass Cusp Forms", arXiv:2612.36483v1.
