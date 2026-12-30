@@ -1,0 +1,29 @@
+name = "maass-small-hecke-density-lean"
+version = "0.1.0"
+defaultTargets = ["MaassDensity", "Solution"]
+
+[[require]]
+name = "gln"
+git = "https://github.com/constantterm/gln"
+rev = "9924a353b78b2920c20fdf585ae0e302d6206451"
+
+[[lean_lib]]
+name = "MaassDensity"
+leanOptions = [
+  {name = "autoImplicit", value = false},
+  {name = "relaxedAutoImplicit", value = false}
+]
+
+[[lean_lib]]
+name = "Challenge"
+leanOptions = [
+  {name = "autoImplicit", value = false},
+  {name = "relaxedAutoImplicit", value = false}
+]
+
+[[lean_lib]]
+name = "Solution"
+leanOptions = [
+  {name = "autoImplicit", value = false},
+  {name = "relaxedAutoImplicit", value = false}
+]

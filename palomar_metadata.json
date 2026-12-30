@@ -1,0 +1,44 @@
+{
+  "schema_note": "Palomar Registry intake payload & metadata bundle for Magicalliuning/maass-small-hecke-density-lean",
+  "repository": "Magicalliuning/maass-small-hecke-density-lean",
+  "lean_toolchain": "leanprover/lean4:v4.34.1",
+  "comparator_config_path": "comparator.json",
+  "formalization_metadata_path": "formalization.yaml",
+  "authorization_relationship": "I am a responsible author or maintainer",
+  "upstream_dependency": {
+    "repository": "constantterm/gln",
+    "commit": "9924a353b78b2920c20fdf585ae0e302d6206451",
+    "statement_module": "Functoriality.SmallRank.Statements.MaassForms.Classical",
+    "closure_module": "Functoriality.SmallRank.Assembly.TensorProduct.Main"
+  },
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "target_declarations": [
+    "MaassDensity.uncond_density_lb_deg1",
+    "MaassDensity.uncond_density_lb_deg3",
+    "MaassDensity.uncond_density_lb_at_one",
+    "MaassDensity.ramanujan_density_lb_regimeA",
+    "MaassDensity.ramanujan_strictly_improves_uncond",
+    "MaassDensity.ramanujan_density_lb_at_three_fifths",
+    "MaassDensity.ramanujan_density_lb_regimeB",
+    "MaassDensity.ramanujan_density_lb_at_sqrt_three",
+    "MaassDensity.uncond_small_eigenvalue_ub",
+    "MaassDensity.uncond_zero_eigenvalue_ub",
+    "MaassDensity.sl2z_maass_small_hecke_density_regimeA",
+    "MaassDensity.sl2z_maass_small_hecke_density_three_fifths",
+    "MaassDensity.sl2z_maass_small_hecke_density_regimeB",
+    "MaassDensity.sl2z_maass_small_hecke_density_sqrt_three",
+    "MaassDensity.selberg_eigenvalue_ge_quarter",
+    "MaassDensity.selberg_gamma0_ge_quarter",
+    "MaassDensity.selberg_gamma1_ge_quarter",
+    "MaassDensity.selberg_maass_cusp_form_gamma0_ge_quarter"
+  ],
+  "classification": {
+    "arxiv": ["math.NT"],
+    "msc2020": ["11F30", "11F72", "11N45"]
+  },
+  "submission_notes": "Requires Palomar reusable workflow preflight and explicit user confirmation before POST /register."
+}

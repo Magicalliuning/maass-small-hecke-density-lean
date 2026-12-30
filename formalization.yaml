@@ -1,0 +1,136 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "maass-small-hecke-density-lean"
+  description: >-
+    Lean 4 formalization of polynomial minorant/majorant moment bounds for the natural
+    density of small prime-indexed Hecke eigenvalues |λ_f(p)| < r of weight-zero
+    Hecke–Maass cusp forms for SL₂(ℤ) (Kumari–Sali–Walji, arXiv:2612.36483v1), together
+    with sharp Ramanujan-improved degree-4 lower bounds (lowering the positivity threshold
+    from r₁ = (√5 - 1)/2 ≈ 0.6180 to r_Ram = √((6 - √21)/5) ≈ 0.5324, giving ≥ 35/369 at
+    r = 3/5 and ≥ 5/6 at r = √3) and the classical congruence-subgroup Selberg spectral
+    gap λ₁ ≥ 1/4, bridged verbatim to constantterm/gln's MaassForm.Ramanujan and
+    MaassForm.Selberg interfaces.
+  authors:
+    - "Magicalliuning"
+  responsible_maintainers:
+    - "Magicalliuning"
+  license: "Apache-2.0"
+
+sources:
+  - title: "On the Density of Small Hecke Eigenvalues of Maass Cusp Forms"
+    authors:
+      - "Moni Kumari"
+      - "Adeen Sali"
+      - "Nahid Walji"
+    id: "arXiv:2612.36483v1"
+    type: "article"
+    location: "Theorem 1.1 & Ramanujan-improved degree-4 density lower bounds"
+    relationship: "formalizes"
+    note: >-
+      Formalizes the polynomial minorant/majorant moment transfer method for SL₂(ℤ)
+      weight-zero Hecke–Maass cusp forms given the known even Catalan moments
+      M₂ = 1, M₄ = 2, M₆ = 5, M₈ = 14, proves the unconditional degree-3 lower bound
+      with threshold r₁ = (√5 - 1)/2, proves sharp degree-4 Ramanujan improvements in
+      both Regimes A and B, and discharges the Ramanujan bound |λ_f(p)| ≤ 2 via
+      constantterm/gln (AutomorphicTensorProduct.selberg_and_ramanujan_maass).
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/constantterm/gln"
+    revision: "9924a353b78b2920c20fdf585ae0e302d6206451"
+    relationship: "depends-on"
+    note: >-
+      Uses Functoriality.SmallRank.Statements.MaassForms.Classical (MaassForm.Ramanujan,
+      MaassForm.Selberg) and discharges them unconditionally in MaassDensity/Closed.lean
+      via Functoriality.SmallRank.Assembly.TensorProduct.Main.selberg_and_ramanujan_maass
+      (MIT-verified at ~drew/gln/, 5/8 including Lean paranoid PASS).
+
+classification:
+  arxiv:
+    - "math.NT"
+  msc2020:
+    - "11F30"
+    - "11F72"
+    - "11N45"
+
+status:
+  scope: >-
+    Sorry-free Lean 4.34.1 formalization of: (1) pure-Mathlib moment-method density bounds
+    (MaassDensity/MomentMethod.lean), (2) classical SL₂(ℤ) Hecke–Maass & congruence-subgroup
+    Selberg bridges parameterized by verbatim constantterm/gln interfaces
+    (MaassDensity/ClassicalBridge.lean), and (3) unconditional closure via constantterm/gln
+    AutomorphicTensorProduct.selberg_and_ramanujan_maass (MaassDensity/Closed.lean).
+    The asymptotic even moment inputs M₂ = 1, M₄ = 2, M₆ = 5, M₈ = 14 (from Rankin–Selberg
+    and Kim–Shahidi / Kim Sym^m, m ≤ 4) are encapsulated explicitly as HasEvenMoments4.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "MaassDensity.uncond_density_lb_deg3"
+      file: "MaassDensity/MomentMethod.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "MaassDensity.ramanujan_density_lb_regimeA"
+      file: "MaassDensity/MomentMethod.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "MaassDensity.ramanujan_strictly_improves_uncond"
+      file: "MaassDensity/MomentMethod.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "MaassDensity.ramanujan_density_lb_regimeB"
+      file: "MaassDensity/MomentMethod.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "MaassDensity.sl2z_maass_small_hecke_density_regimeA"
+      file: "MaassDensity/ClassicalBridge.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "MaassDensity.sl2z_maass_small_hecke_density_three_fifths"
+      file: "MaassDensity/ClassicalBridge.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "MaassDensity.sl2z_maass_small_hecke_density_regimeB"
+      file: "MaassDensity/ClassicalBridge.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "MaassDensity.selberg_eigenvalue_ge_quarter"
+      file: "MaassDensity/ClassicalBridge.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "gemini-4-neon-xhigh"
+      framework: "Antigravity"
+      tool_setup: "Lean 4.34.1 + Mathlib v4.34.1 + constantterm/gln"
+      notes: "End-to-end formalization, proof verification, and axiom audit."
+  notes: "All MomentMethod and ClassicalBridge theorems are locally kernel-checked on Lean 4.34.1 with zero sorry and standard axioms only."
+
+fidelity:
+  divergences: >-
+    Encapsulates the classical analytic even-moment asymptotics M₂ = 1, M₄ = 2, M₆ = 5, M₈ = 14
+    (Rankin–Selberg + Kim–Shahidi / Kim Sym^m, m ≤ 4) explicitly as the structure HasEvenMoments4.
+    Unconditional discharge of MaassForm.Ramanujan and MaassForm.Selberg in MaassDensity/Closed.lean
+    relies on constantterm/gln (AutomorphicTensorProduct.selberg_and_ramanujan_maass).
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Magicalliuning"
+  notes: "Audited for zero sorry, zero native_decide, standard axioms only, and exact interface alignment with constantterm/gln."

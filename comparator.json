@@ -1,0 +1,29 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "MaassDensity.uncond_density_lb_deg1",
+    "MaassDensity.uncond_density_lb_deg3",
+    "MaassDensity.uncond_density_lb_at_one",
+    "MaassDensity.ramanujan_density_lb_regimeA",
+    "MaassDensity.ramanujan_strictly_improves_uncond",
+    "MaassDensity.ramanujan_density_lb_at_three_fifths",
+    "MaassDensity.ramanujan_density_lb_regimeB",
+    "MaassDensity.ramanujan_density_lb_at_sqrt_three",
+    "MaassDensity.uncond_small_eigenvalue_ub",
+    "MaassDensity.uncond_zero_eigenvalue_ub",
+    "MaassDensity.sl2z_maass_small_hecke_density_regimeA",
+    "MaassDensity.sl2z_maass_small_hecke_density_three_fifths",
+    "MaassDensity.sl2z_maass_small_hecke_density_regimeB",
+    "MaassDensity.sl2z_maass_small_hecke_density_sqrt_three",
+    "MaassDensity.selberg_eigenvalue_ge_quarter",
+    "MaassDensity.selberg_gamma0_ge_quarter",
+    "MaassDensity.selberg_gamma1_ge_quarter",
+    "MaassDensity.selberg_maass_cusp_form_gamma0_ge_quarter"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
